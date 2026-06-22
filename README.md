@@ -16,7 +16,7 @@ Investigating whether overfitting leaves a detectable signature in per-neuron gr
 - Cross-validating across five dataset types — synthetic classification, image, tabular, and real-world regression — to separate a genuine, generalizable effect from a single-setup artifact
 - Follow-on direction in progress: using these per-neuron signals as a live training-time trigger for **selective neuron freezing** — locking in neurons with stable, generalizing gradient behavior while the rest of the network keeps training
 
-→ [`gradient-variance-overfitting`](#) *(link this repo)*
+→ [`gradient-variance-overfitting`](#)
 
 ---
 
