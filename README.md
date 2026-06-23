@@ -31,7 +31,7 @@ A spectral filtering approach that improves a trained DNN's test-set predictions
 - Validated on four synthetic time-series with increasing complexity (pure lag-1 → staggered multi-lag → AR(1) with coefficient 10 → five-term multi-lag AR at 40% noise) before being applied to a real-world electricity demand forecasting dataset (2020–2024, hourly), where it reduced RMSE by 20 MW and improved R² by 0.007 over the raw DNN
 - Identified key limitation: the method requires a 1-D (time-indexed) output curve and cannot extend to higher-dimensional input spaces — sampling a DNN defined over 6+ features at a dense regular grid is computationally intractable (curse of dimensionality), and FFT has no meaningful interpretation on an irregular high-dimensional sample
 
-→ [curve-optimizer](github.com/adityabhagwani/Curve-Optimizer)
+→ [curve-optimizer](https://github.com/adityabhagwani/Curve-Optimizer)
 
 ### Audio-Reactive LED Matrix (ESP32-S3)
 Solo embedded systems project: a 300-LED WS2812B matrix (15×20, serpentine wiring) reacting to live audio in real time — hardware, firmware, and signal processing built end-to-end.
@@ -41,17 +41,17 @@ Solo embedded systems project: a 300-LED WS2812B matrix (15×20, serpentine wiri
 - Three render modes: exponential-decay bass flash, HSV radial frequency map, button-driven lyric display
 - Dual-core architecture — audio sampling/FFT on one core, LED rendering/UI input on the other — synchronized via a shared volatile struct rather than FreeRTOS queues, prioritizing low-latency access over queue guarantees given the read/write pattern
 
-→ [`audio-reactive-led`](#)
+→ [`Embedded-Audio-Visualization-System`](https://github.com/adityabhagwani/Embedded-Audio-Visualization-System)
 
 ### Sword Strike Classifier — TinyML on IMU Data
 CNN pipeline classifying fencing strikes from accelerometer/gyroscope data, built for on-device TinyML deployment. Includes class-imbalance-aware augmentation, z-score normalization, stratified train/val/test splitting, and a separate multi-branch ensemble DNN for activity recognition on the Arduino Nano 33 BLE Sense.
 
-→ [`sword-strike-classifier`](#)
+→ [`sword-strike-classifier`](https://github.com/bdh567/sword_strike_classifier)
 
 ### TFLite Quantization & Compression Pipelines
 INT8 / float16 / dynamic-range quantization, magnitude-based pruning, and knowledge distillation workflows deployed via Edge Impulse to the Arduino Nano 33 BLE Sense — including a UCI HAR activity-recognition pipeline and a fan-monitoring anomaly detection project.
 
-→ [`tinyml-quantization`](#)
+→ [`tinyml-quantization`](https://github.com/adityabhagwani/TF_Lite-Quantization-and-TinyML-Optimization)
 
 ---
 
