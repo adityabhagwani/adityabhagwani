@@ -31,7 +31,7 @@ A spectral filtering approach that improves a trained DNN's test-set predictions
 - Validated on four synthetic time-series with increasing complexity (pure lag-1 → staggered multi-lag → AR(1) with coefficient 10 → five-term multi-lag AR at 40% noise) before being applied to a real-world electricity demand forecasting dataset (2020–2024, hourly), where it reduced RMSE by 20 MW and improved R² by 0.007 over the raw DNN
 - Identified key limitation: the method requires a 1-D (time-indexed) output curve and cannot extend to higher-dimensional input spaces — sampling a DNN defined over 6+ features at a dense regular grid is computationally intractable (curse of dimensionality), and FFT has no meaningful interpretation on an irregular high-dimensional sample
 
-→ [`curve-optimizer`](github.com/adityabhagwani/Curve-Optimizer)
+→ [curve-optimizer](github.com/adityabhagwani/Curve-Optimizer)
 
 ### Audio-Reactive LED Matrix (ESP32-S3)
 Solo embedded systems project: a 300-LED WS2812B matrix (15×20, serpentine wiring) reacting to live audio in real time — hardware, firmware, and signal processing built end-to-end.
