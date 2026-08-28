@@ -77,4 +77,3 @@ Coursework spanning TinyML/DNN quantization, embedded systems (ESP32 firmware, s
 
 - Email: **bhagwani@uw.edu**
 - LinkedIn: **linkedin.com/in/adityabhagwani**
-- Portfolio: **adityabhagwani.com**
