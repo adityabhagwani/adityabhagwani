@@ -6,17 +6,20 @@ Electrical and Computer Engineering student at the University of Washington work
 
 ## 🔬 Currently Researching
 
-**Per-Neuron Gradient Dynamics as an Overfitting Signal**
+**Coherent Gradients as an Early-Stopping Signal**
 
-Investigating whether overfitting leaves a detectable signature in per-neuron gradient behavior during training — independent of the standard train/val loss gap. Core hypothesis: neurons in overfitted models show higher gradient *instability* over time than neurons in regularized, generalizing models, even at comparable training loss.
+Two identically-configured models, trained on independent random halves of the same data — how much their gradients agree with each other, epoch over epoch, turns out to be a learnable, cross-dataset-generalizable signal for exactly when to stop training.
 
-- Paired experiments with identical weight initialization, comparing an unregularized model against a regularized counterpart
-- Developed **directional cosine similarity** (gradient agreement epoch-to-epoch, averaged over a post-convergence window) as the primary metric, after raw gradient magnitude variance proved too noisy and scale-sensitive
-- Complementary **log-ratio magnitude volatility** metric, robust to scale differences between models
-- Cross-validating across five dataset types — synthetic classification, image, tabular, and real-world regression — to separate a genuine, generalizable effect from a single-setup artifact
-- Follow-on direction in progress: using these per-neuron signals as a live training-time trigger for **selective neuron freezing** — locking in neurons with stable, generalizing gradient behavior while the rest of the network keeps training
+- `h4`: mean cross-twin gradient cosine similarity, averaged across every layer — declines systematically *before* the true validation-performance peak, in a way that's causally exploitable without seeing the future
+- Built into a causal (online, no-lookahead) detector: a `HistGradientBoostingRegressor` on 14 features, evaluated strictly forward-in-time
+- Locked and validated, held-out, across 10 real-world and synthetic datasets spanning 8–81 input features and 2 orders of magnitude in size — including a disclosed out-of-distribution boundary case and two generalization fixes that were tried and failed instructively
+- Full write-up, code, and results: 9-chapter narrative documenting the methodology, the detector build, and every negative result along the way, not just the headline numbers
 
-→ [Repository](https://github.com/adityabhagwani/Gradient-Variance-Experiments)
+→ [Repository](https://github.com/adityabhagwani/Gradient-Variance-Experiments-2)
+
+This is the second phase of a longer investigation. The first phase compared an *overfit* model's gradients against a separately-*regularized* model's, using the signal to drive a neuron-freezing intervention and a membership-inference-attack/privacy evaluation against DP-SGD — a design that, under closer scrutiny, didn't isolate the effect it was built to measure. That finding motivated the cleaner split-data design above.
+
+→ [Predecessor repository](https://github.com/adityabhagwani/Gradient-Variance-Experiments-1)
 
 ---
 
